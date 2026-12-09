@@ -1,0 +1,51 @@
+{
+  "name": "moments",
+  "version": "0.1.0",
+  "private": true,
+  "description": "个人说说发布平台 · 单人发布 + 游客只读/点赞/评论",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0",
+    "lint": "next lint",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "node scripts/seed-owner.mjs",
+    "backfill": "node scripts/backfill-coordinates.mjs",
+    "db:studio": "prisma studio",
+    "db:migrate": "prisma migrate dev"
+  },
+  "prisma": {
+    "seed": "node scripts/seed-owner.mjs"
+  },
+  "dependencies": {
+    "@auth/prisma-adapter": "^2.4.1",
+    "@prisma/client": "^5.18.0",
+    "@vant/area-data": "^2.1.0",
+    "ali-oss": "^6.21.0",
+    "bcryptjs": "^2.4.3",
+    "echarts": "^5.5.1",
+    "echarts-for-react": "^3.0.2",
+    "ffmpeg-static": "^5.3.0",
+    "lucide-react": "^1.31.0",
+    "lunar-javascript": "^1.7.7",
+    "next": "^14.2.5",
+    "next-auth": "5.0.0-beta.20",
+    "nodemailer": "^6.9.14",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20.14.0",
+    "@types/nodemailer": "^6.4.16",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.40",
+    "prisma": "^5.18.0",
+    "tailwindcss": "^3.4.7",
+    "typescript": "^5.5.4"
+  }
+}

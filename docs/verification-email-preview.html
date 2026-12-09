@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>此刻 · 验证码邮件预览</title>
+  <style>
+    body { margin:0; background:#eef1f6; font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif; }
+    .wrap { max-width:1040px; margin:0 auto; padding:32px 16px 60px; }
+    h1 { font-size:20px; color:#1f2733; margin:0 0 4px; }
+    .sub { color:#8a94a6; font-size:13px; margin:0 0 28px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    @media (max-width:760px){ .grid{ grid-template-columns:1fr; } }
+    .col h2 { font-size:14px; color:#1f2733; margin:0 0 10px; display:flex; align-items:center; gap:8px; }
+    .tag { font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; }
+    .tag.login { background:#eef4ff; color:#0a84ff; }
+    .tag.cp { background:#fff7ed; color:#d97706; }
+    .frame { border-radius:16px; overflow:hidden; box-shadow:0 6px 28px rgba(15,35,70,0.08); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>「此刻」验证码邮件 — 两版样式对比</h1>
+    <p class="sub">左侧为「登录」邮件（品牌蓝），右侧为「修改密码」邮件（安全琥珀色 + 顶部横幅 + 提示卡），两套配色与布局均不同。</p>
+    <div class="grid">
+
+      <!-- 登录 -->
+      <div class="col">
+        <h2>登录验证码 <span class="tag login">login</span></h2>
+        <div class="frame">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6fb;padding:40px 16px;">
+            <tr><td align="center">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;">
+                <tr><td align="center" style="padding:8px 0 4px;"><span style="display:inline-block;width:40px;height:40px;line-height:40px;border-radius:12px;background:#0a84ff;color:#fff;font-size:20px;font-weight:700;">此</span></td></tr>
+                <tr><td align="center" style="padding:0 0 6px;"><span style="font-size:22px;font-weight:700;color:#1f2733;letter-spacing:4px;">此刻</span></td></tr>
+                <tr><td align="center" style="padding:0 0 28px;"><span style="font-size:13px;color:#8a94a6;letter-spacing:1px;">记录生活的每一刻</span></td></tr>
+                <tr><td style="background:#fff;border-radius:16px;box-shadow:0 6px 28px rgba(15,35,70,0.08);overflow:hidden;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr><td style="padding:36px 30px 32px;">
+                      <p style="margin:0 0 6px;font-size:16px;font-weight:600;color:#1f2733;">你好 &#128075;</p>
+                      <p style="margin:0 0 8px;font-size:14px;color:#4a5568;line-height:1.7;">你正在登录「此刻」，本次的登录验证码是：</p>
+                      <div style="margin:26px 0;text-align:center;"><span style="display:inline-block;padding:16px 30px;border-radius:12px;background:#eef4ff;color:#0a84ff;font-size:34px;font-weight:700;letter-spacing:10px;font-family:monospace;">123456</span></div>
+                      <p style="margin:0;font-size:13px;color:#8a94a6;line-height:1.7;">验证码 <strong style="color:#4a5568;">5 分钟</strong> 内有效，请勿转发给他人。如非本人操作，请忽略这封邮件。</p>
+                    </td></tr>
+                    <tr><td style="padding:0 30px 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-top:1px solid #eef1f6;padding-top:20px;text-align:center;"><span style="font-size:12px;color:#b0b8c4;">此刻 · 记录生活的每一刻</span></td></tr></table></td></tr>
+                  </table>
+                </td></tr>
+                <tr><td align="center" style="padding:24px 16px 0;"><span style="font-size:11px;color:#c3c9d4;line-height:1.8;">这封邮件由系统自动发出，请勿直接回复。</span></td></tr>
+              </table>
+            </td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 修改密码 -->
+      <div class="col">
+        <h2>修改密码验证码 <span class="tag cp">change-password</span></h2>
+        <div class="frame">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6fb;padding:40px 16px;">
+            <tr><td align="center">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;">
+                <tr><td align="center" style="padding:8px 0 4px;"><span style="display:inline-block;width:40px;height:40px;line-height:40px;border-radius:12px;background:#f59e0b;color:#fff;font-size:20px;font-weight:700;">此</span></td></tr>
+                <tr><td align="center" style="padding:0 0 6px;"><span style="font-size:22px;font-weight:700;color:#1f2733;letter-spacing:4px;">此刻</span></td></tr>
+                <tr><td align="center" style="padding:0 0 28px;"><span style="font-size:13px;color:#8a94a6;letter-spacing:1px;">记录生活的每一刻</span></td></tr>
+                <tr><td style="background:#fff;border-radius:16px;box-shadow:0 6px 28px rgba(15,35,70,0.08);overflow:hidden;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                    <tr><td style="background:#d97706;padding:13px 30px;"><span style="font-size:13px;font-weight:600;color:#fff;letter-spacing:1px;">&#128274; 密码安全 · 敏感操作提醒</span></td></tr>
+                    <tr><td style="padding:30px 30px 32px;">
+                      <p style="margin:0 0 6px;font-size:16px;font-weight:600;color:#1f2733;">你好 &#128075;</p>
+                      <p style="margin:0 0 8px;font-size:14px;color:#4a5568;line-height:1.7;">你正在修改「此刻」的登录密码，本次的验证码是：</p>
+                      <div style="margin:26px 0;text-align:center;"><span style="display:inline-block;padding:16px 30px;border-radius:12px;background:#fff7ed;color:#d97706;font-size:34px;font-weight:700;letter-spacing:10px;font-family:monospace;">123456</span></div>
+                      <p style="margin:0;font-size:13px;color:#8a94a6;line-height:1.7;">验证码 <strong style="color:#4a5568;">5 分钟</strong> 内有效，请勿转发给他人。如非本人操作，请忽略这封邮件。</p>
+                      <div style="margin-top:20px;padding:14px 16px;border:1px solid #d9770633;background:#fff7ed;border-radius:12px;">
+                        <p style="margin:0;font-size:13px;color:#92640f;line-height:1.7;">验证码验证通过后，你的登录密码将被更新。</p>
+                        <p style="margin:8px 0 0;font-size:12px;color:#a9772a;line-height:1.6;">若非你本人操作，请忽略本邮件；如担心账号安全，请登录后尽快修改密码。</p>
+                      </div>
+                    </td></tr>
+                    <tr><td style="padding:0 30px 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="border-top:1px solid #eef1f6;padding-top:20px;text-align:center;"><span style="font-size:12px;color:#b0b8c4;">此刻 · 记录生活的每一刻</span></td></tr></table></td></tr>
+                  </table>
+                </td></tr>
+                <tr><td align="center" style="padding:24px 16px 0;"><span style="font-size:11px;color:#c3c9d4;line-height:1.8;">这封邮件由系统自动发出，请勿直接回复。</span></td></tr>
+              </table>
+            </td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

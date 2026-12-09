@@ -1,0 +1,138 @@
+// 个人说说发布平台 · Prisma Schema (MySQL)
+// 说明: MySQL 不支持 Prisma 原生 enum, role/type 用 String + 代码层校验。
+// 主键统一用 String(cuid), 避免 BIGINT 在 JSON 接口序列化的问题。
+// 本文件是数据库的唯一事实来源; 修改后运行 `npx prisma db push` 同步到库。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String? // 账号密码登录; QQ 登录为 null
+  name         String?
+  avatar       String?
+  role         String   @default("visitor") // "owner" | "visitor"
+  // 发布权限: owner 恒为 true; 普通账户由管理员在「账户管理」中授予/收回。
+  // 只有 canPublish=true 的账户才能发说说; 其余账户仅可点赞/评论。
+  canPublish   Boolean  @default(false)
+  provider     String? // "credentials" | "qq"
+  providerId   String? // 第三方唯一标识
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  posts    Post[]
+  comments Comment[]
+  likes    Like[]
+
+  @@unique([provider, providerId])
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  content   String
+  type      String   @default("text") // "text" | "image" | "video"
+  location  String? // 逆地理编码文本, 如 "杭州·西湖"
+  lat       Float? // 纬度
+  lng       Float? // 经度
+  weather   String? // 发布时天气快照(JSON: {text,temp,emoji})
+  visible   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  media    Media[]
+  comments Comment[]
+  likes    Like[]
+
+  @@index([authorId, createdAt])
+  @@index([createdAt])
+  @@index([type])
+}
+
+model Media {
+  id        String  @id @default(cuid())
+  postId    String
+  post      Post    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  type      String // "image" | "video"
+  url       String
+  thumbUrl  String?
+  width     Int?
+  height    Int?
+  sortOrder Int     @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([postId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentId  String?
+  parent    Comment? @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[] @relation("CommentReplies")
+  content   String
+  createdAt DateTime @default(now())
+
+  @@index([postId, createdAt])
+  @@index([userId])
+}
+
+model Like {
+  id        String   @id @default(cuid())
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([postId, userId]) // 防重复赞
+  @@index([userId])
+}
+
+// 邮箱验证码登录: 临时存储一次性验证码
+model VerificationCode {
+  id        String   @id @default(cuid())
+  email     String
+  code      String
+  expiresAt DateTime // 过期时间(通常 +5 分钟)
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+}
+
+// 站点主人资料 (单例): 头像 / 昵称 / 封面背景(图片或视频) / 主题
+model SiteProfile {
+  id            String   @id @default("singleton")
+  nickname      String   @default("此刻")
+  slogan        String   @default("记录生活的每一刻") // 首页昵称下方的一句话签名
+  avatar        String? // 头像 URL(OSS)
+  coverType     String   @default("none") // "none" | "image" | "video"
+  coverUrl      String? // 封面媒体 URL(OSS)
+  coverThumbUrl String? // 封面为图片时的缩略图
+  theme         String   @default("aurora") // 公开站点主题 key
+  updatedAt     DateTime @updatedAt
+}
+
+// 系统运行时配置 (单例): OSS / SMTP / 天气等, 后台可改; 未填项回退到环境变量
+model SystemConfig {
+  id        String   @id @default("singleton")
+  // JSON: { region, bucket, accessKeyId, accessKeySecret, cdnHost, prefix }
+  oss       String?  @db.Text
+  // JSON: { host, port, secure, user, pass, from }
+  smtp      String?  @db.Text
+  // JSON: { seniverseKey }
+  weather   String?  @db.Text
+  updatedAt DateTime @updatedAt
+}
