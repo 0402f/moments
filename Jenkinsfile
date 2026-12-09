@@ -56,10 +56,7 @@ pipeline {
         stage('远程构建') {
             steps {
                 sshagent(credentials: ['deploy-ssh-key']) {
-                    sh '''
-                        ssh -o StrictHostKeyChecking=no "${DEPLOY_USER}@${DEPLOY_HOST}" \
-                            "sudo -n /usr/local/sbin/moments-build ${params.CLEAN_DEPS ? '--clean' : ''}"
-                    '''
+                    sh "ssh -o StrictHostKeyChecking=no ${DEPLOY_USER}@${DEPLOY_HOST} \"sudo -n /usr/local/sbin/moments-build ${params.CLEAN_DEPS ? '--clean' : ''}\""
                 }
             }
         }
@@ -67,10 +64,7 @@ pipeline {
         stage('发布') {
             steps {
                 sshagent(credentials: ['deploy-ssh-key']) {
-                    sh '''
-                        ssh -o StrictHostKeyChecking=no "${DEPLOY_USER}@${DEPLOY_HOST}" \
-                            "sudo -n /usr/local/sbin/moments-release ${params.SYNC_DB ? '--sync-db' : ''}"
-                    '''
+                    sh "ssh -o StrictHostKeyChecking=no ${DEPLOY_USER}@${DEPLOY_HOST} \"sudo -n /usr/local/sbin/moments-release ${params.SYNC_DB ? '--sync-db' : ''}\""
                 }
             }
         }
