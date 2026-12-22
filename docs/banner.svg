@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="此刻 moments · 记录生活的每一刻">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfdff"/>
+      <stop offset="0.55" stop-color="#f1f6ff"/>
+      <stop offset="1" stop-color="#e7f0fe"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#93c5fd" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#93c5fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fcd34d" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#fcd34d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="badgeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="phoneFrame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111c33"/>
+      <stop offset="1" stop-color="#0a1324"/>
+    </linearGradient>
+    <linearGradient id="screenBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef5ff"/>
+      <stop offset="1" stop-color="#f9fbff"/>
+    </linearGradient>
+    <linearGradient id="coverSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93c5fd"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a3e635"/>
+      <stop offset="1" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <clipPath id="screenClip"><rect x="842" y="22" width="138" height="276" rx="18"/></clipPath>
+    <filter id="phoneShadow" x="-50%" y="-30%" width="200%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#1e3a8a" flood-opacity="0.30"/>
+    </filter>
+    <filter id="chipShadow" x="-30%" y="-40%" width="160%" height="200%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1e3a8a" flood-opacity="0.14"/>
+    </filter>
+    <style>
+      .kai { font-family: 'LXGW WenKai','Kaiti SC',STKaiti,KaiTi,'Songti SC',SimSun,serif; }
+      .sans { font-family: 'Inter','PingFang SC','Microsoft YaHei','Segoe UI',Arial,sans-serif; }
+      .mono { font-family: 'Fira Code','Cascadia Code','JetBrains Mono',Consolas,Menlo,monospace; }
+      .driftA { animation: driftA 12s ease-in-out infinite alternate; }
+      @keyframes driftA { from { transform: translate(0px, 0px); } to { transform: translate(-26px, 12px); } }
+      .driftB { animation: driftB 14s ease-in-out infinite alternate; }
+      @keyframes driftB { from { transform: translate(0px, 0px); } to { transform: translate(22px, -10px); } }
+      .floatPhone { animation: floatY 7s ease-in-out infinite alternate; }
+      .floatC1 { animation: floatY 6s ease-in-out -1s infinite alternate; }
+      .floatC2 { animation: floatY 7.5s ease-in-out -2.5s infinite alternate; }
+      .floatC3 { animation: floatY 6.8s ease-in-out -3.8s infinite alternate; }
+      .floatC4 { animation: floatY 8s ease-in-out -1.6s infinite alternate; }
+      @keyframes floatY { from { transform: translateY(0px); } to { transform: translateY(-5px); } }
+      .pulse { animation: pulse 2.6s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+      .mote { animation: moteUp 6s linear infinite; }
+      @keyframes moteUp {
+        0% { transform: translateY(0px); opacity: 0; }
+        18% { opacity: 0.85; }
+        80% { opacity: 0.45; }
+        100% { transform: translateY(-42px); opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <g class="driftA"><circle cx="600" cy="330" r="230" fill="url(#glowB)"/></g>
+  <g class="driftB"><circle cx="960" cy="30" r="240" fill="url(#glowA)"/></g>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="20" fill="none" stroke="#d6e2f3" stroke-width="1.5"/>
+
+  <!-- Left: brand mark & wordmark -->
+  <g transform="translate(64 40) scale(0.6875)">
+    <rect width="64" height="64" rx="16" fill="url(#badgeGrad)"/>
+    <circle cx="32" cy="32" r="25.6" fill="none" stroke="#475569" stroke-width="1"/>
+    <circle cx="32" cy="32" r="12.8" fill="none" stroke="#e2e8f0" stroke-width="1.8"/>
+    <circle cx="32" cy="32" r="7.7" fill="url(#goldGrad)"/>
+    <circle cx="29.6" cy="29.4" r="1.9" fill="#fef3c7" opacity="0.92"/>
+  </g>
+  <text x="120" y="64" class="kai" font-size="23" font-weight="700" fill="#0f1f38" letter-spacing="1.5">此刻</text>
+  <text x="121" y="80" class="sans" font-size="9.5" font-weight="700" fill="#8798b2" letter-spacing="3.4">MOMENTS</text>
+
+  <text x="62" y="172" class="kai" font-size="55" font-weight="700" fill="#0f1f38" letter-spacing="0.5">记录生活的<tspan fill="#0a84ff">每一刻</tspan><tspan fill="#f59e0b">。</tspan></text>
+  <text x="66" y="210" class="sans" font-size="15.5" fill="#52627a" letter-spacing="0.6">移动优先的个人说说站 · 单人发布 · 访客互动 · 整站主题</text>
+
+  <rect x="64" y="230" width="92" height="28" rx="14" fill="#ffffff" fill-opacity="0.86" stroke="#d7e3f4" stroke-width="1"/>
+  <circle cx="79" cy="244" r="3.2" fill="#0a84ff"/>
+  <text x="89" y="248.5" class="sans" font-size="11.5" font-weight="600" fill="#33476b">Next.js 14</text>
+  <rect x="166" y="230" width="122" height="28" rx="14" fill="#ffffff" fill-opacity="0.86" stroke="#d7e3f4" stroke-width="1"/>
+  <circle cx="181" cy="244" r="3.2" fill="#14b8a6"/>
+  <text x="191" y="248.5" class="sans" font-size="11.5" font-weight="600" fill="#33476b">Prisma · MySQL</text>
+  <rect x="298" y="230" width="92" height="28" rx="14" fill="#ffffff" fill-opacity="0.86" stroke="#d7e3f4" stroke-width="1"/>
+  <circle cx="313" cy="244" r="3.2" fill="#6366f1"/>
+  <text x="323" y="248.5" class="sans" font-size="11.5" font-weight="600" fill="#33476b">Auth.js v5</text>
+  <rect x="400" y="230" width="126" height="28" rx="14" fill="#ffffff" fill-opacity="0.86" stroke="#d7e3f4" stroke-width="1"/>
+  <circle cx="415" cy="244" r="3.2" fill="#f59e0b"/>
+  <text x="425" y="248.5" class="sans" font-size="11.5" font-weight="600" fill="#33476b">阿里云 OSS · CDN</text>
+
+  <circle cx="70" cy="292" r="3.4" fill="#f59e0b" class="pulse"/>
+  <text x="82" y="296" class="mono" font-size="11.5" fill="#8a9ab0">// capture this moment · moments</text>
+
+  <!-- Right: floating phone mockup & glass chips -->
+  <g class="floatPhone">
+    <ellipse cx="911" cy="303" rx="52" ry="7" fill="#1e3a8a" opacity="0.10"/>
+    <rect x="836" y="16" width="150" height="288" rx="26" fill="url(#phoneFrame)" filter="url(#phoneShadow)"/>
+    <rect x="836.75" y="16.75" width="148.5" height="286.5" rx="25.25" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1.5"/>
+    <g clip-path="url(#screenClip)">
+      <rect x="842" y="22" width="138" height="276" fill="url(#screenBg)"/>
+      <!-- mini cover -->
+      <rect x="842" y="22" width="138" height="86" fill="url(#coverSky)"/>
+      <circle cx="951" cy="47" r="9" fill="#fbbf24"/>
+      <circle cx="951" cy="47" r="13" fill="#fbbf24" opacity="0.25"/>
+      <path d="M842 86 L880 52 L902 72 L922 56 L980 92 L980 108 L842 108 Z" fill="#60a5fa" opacity="0.75"/>
+      <path d="M842 96 L872 70 L894 86 L916 68 L980 100 L980 108 L842 108 Z" fill="#1d4ed4" opacity="0.85"/>
+      <path d="M842 100 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 L980 108 L842 108 Z" fill="#0a84ff" opacity="0.45"/>
+      <!-- notch -->
+      <rect x="893" y="27" width="36" height="4.6" rx="2.3" fill="#0f172a" opacity="0.8"/>
+      <!-- avatar + name -->
+      <circle cx="866" cy="102" r="17" fill="#ffffff"/>
+      <circle cx="866" cy="102" r="14" fill="url(#m3)"/>
+      <path d="M855 107 L864 95 L870 102 L875 96 L880 107 Z" fill="#ffffff" opacity="0.9"/>
+      <circle cx="872" cy="93" r="2.6" fill="#fde68a"/>
+      <text x="891" y="102" class="kai" font-size="12.5" font-weight="700" fill="#0f172a">晚风</text>
+      <text x="891" y="114" class="sans" font-size="6.4" fill="#6b7d97">收集人间的每一阵风</text>
+      <!-- day pill -->
+      <rect x="852" y="129" width="56" height="15" rx="7.5" fill="#ffffff" stroke="#e2eaf6" stroke-width="0.8"/>
+      <text x="860.5" y="139.4" class="sans" font-size="7.4" font-weight="700" fill="#0f172a">今天 1 条</text>
+      <!-- post card -->
+      <rect x="852" y="150" width="118" height="132" rx="10" fill="#ffffff" stroke="#e3ebf7" stroke-width="0.8"/>
+      <circle cx="863.5" cy="163.5" r="6" fill="url(#m3)"/>
+      <path d="M858.5 166 L863.5 159.5 L866.5 163.2 L869 160.8 L872 166 Z" fill="#ffffff" opacity="0.9"/>
+      <text x="872.5" y="162" class="sans" font-size="7" font-weight="700" fill="#0f172a">晚风</text>
+      <text x="872.5" y="169.4" class="sans" font-size="5.3" fill="#93a4bc">杭州·九溪 · 晴 12°C</text>
+      <circle cx="957" cy="160" r="2.4" fill="#fbbf24"/>
+      <text x="859" y="184" class="sans" font-size="6.6" fill="#334155">周末去九溪走了一圈，</text>
+      <text x="859" y="193.6" class="sans" font-size="6.6" fill="#334155">溪水清得能看见石头。</text>
+      <!-- 3 photos -->
+      <rect x="859" y="201" width="32" height="32" rx="5" fill="url(#m1)"/>
+      <path d="M865 201 h5 v32 h-5 Z" fill="#ffffff" opacity="0.28"/>
+      <circle cx="883" cy="211" r="3.4" fill="#fde68a" opacity="0.85"/>
+      <rect x="895" y="201" width="32" height="32" rx="5" fill="url(#m2)"/>
+      <path d="M895 226 L906 210 L914 219 L920 213 L927 226 L927 233 L895 233 Z" fill="#065f46" opacity="0.55"/>
+      <rect x="931" y="201" width="32" height="32" rx="5" fill="url(#m3)"/>
+      <path d="M931 226 L942 210 L950 220 L957 212 L963 226 L963 233 L931 233 Z" fill="#1e3a8a" opacity="0.5"/>
+      <circle cx="955" cy="209" r="3" fill="#fde68a"/>
+      <!-- footer icons -->
+      <line x1="860" y1="241" x2="962" y2="241" stroke="#eef2f8" stroke-width="0.8"/>
+      <path d="M866 251.5 c-2.6 -2.2 -4.2 -3.6 -4.2 -5.5 c0 -1.4 1.1 -2.4 2.4 -2.4 c0.8 0 1.4 0.4 1.8 1 c0.4 -0.6 1 -1 1.8 -1 c1.3 0 2.4 1 2.4 2.4 c0 1.9 -1.6 3.3 -4.2 5.5 Z" fill="#0a84ff"/>
+      <text x="872.5" y="252.4" class="sans" font-size="7" font-weight="600" fill="#5b6b82">7</text>
+      <circle cx="889" cy="248.4" r="3.6" fill="none" stroke="#8898ae" stroke-width="1.2"/>
+      <path d="M886.6 251 l-1.2 2.6 l3 -1.4 Z" fill="#8898ae"/>
+      <text x="896" y="252.4" class="sans" font-size="7" font-weight="600" fill="#5b6b82">4</text>
+      <rect x="852" y="268" width="8" height="4" rx="2" fill="#dbe6f5"/>
+    </g>
+  </g>
+
+  <!-- floating glass chips -->
+  <g class="floatC1">
+    <rect x="676" y="84" width="146" height="30" rx="15" fill="#ffffff" fill-opacity="0.94" stroke="#d7e3f4" stroke-width="1" filter="url(#chipShadow)"/>
+    <circle cx="691" cy="99" r="3.2" fill="#f59e0b" class="pulse"/>
+    <text x="700" y="103" class="sans" font-size="10.5" font-weight="600" fill="#33476b">12-22 周二 · 冬月十四</text>
+  </g>
+  <g class="floatC2">
+    <rect x="694" y="208" width="122" height="30" rx="15" fill="#ffffff" fill-opacity="0.94" stroke="#d7e3f4" stroke-width="1" filter="url(#chipShadow)"/>
+    <circle cx="710" cy="223" r="4.4" fill="#fbbf24"/>
+    <text x="720" y="227" class="sans" font-size="10.5" font-weight="600" fill="#33476b">晴 12°C · 杭州</text>
+  </g>
+  <g class="floatC3">
+    <rect x="994" y="78" width="142" height="30" rx="15" fill="#ffffff" fill-opacity="0.94" stroke="#d7e3f4" stroke-width="1" filter="url(#chipShadow)"/>
+    <circle cx="1016" cy="93" r="6.2" fill="#0a84ff" stroke="#ffffff" stroke-width="1.6"/>
+    <circle cx="1036" cy="93" r="6.2" fill="#c9a26b" stroke="#ffffff" stroke-width="1.6"/>
+    <circle cx="1056" cy="93" r="6.2" fill="#b7a996" stroke="#ffffff" stroke-width="1.6"/>
+    <circle cx="1076" cy="93" r="6.2" fill="#334155" stroke="#ffffff" stroke-width="1.6"/>
+    <circle cx="1096" cy="93" r="6.2" fill="#1b2f5e" stroke="#ffffff" stroke-width="1.6"/>
+    <circle cx="1116" cy="93" r="6.2" fill="#0ea5b7" stroke="#ffffff" stroke-width="1.6"/>
+  </g>
+  <g class="floatC4">
+    <rect x="1002" y="208" width="132" height="30" rx="15" fill="#ffffff" fill-opacity="0.94" stroke="#d7e3f4" stroke-width="1" filter="url(#chipShadow)"/>
+    <path d="M1022 227.5 c-3 -2.5 -4.8 -4.1 -4.8 -6.3 c0 -1.6 1.2 -2.7 2.7 -2.7 c0.9 0 1.6 0.4 2.1 1.1 c0.5 -0.7 1.2 -1.1 2.1 -1.1 c1.5 0 2.7 1.1 2.7 2.7 c0 2.2 -1.8 3.8 -4.8 6.3 Z" fill="#0a84ff"/>
+    <text x="1031" y="227" class="sans" font-size="10.5" font-weight="600" fill="#33476b">42 · 评论 17</text>
+  </g>
+
+  <!-- floating motes -->
+  <circle class="mote" cx="812" cy="150" r="2" fill="#60a5fa" style="animation-delay:-0.8s"/>
+  <circle class="mote" cx="1000" cy="150" r="1.8" fill="#fbbf24" style="animation-delay:-2.6s;animation-duration:7s"/>
+  <circle class="mote" cx="1146" cy="160" r="1.7" fill="#60a5fa" style="animation-delay:-4.2s;animation-duration:6.4s"/>
+  <circle class="mote" cx="672" cy="168" r="1.6" fill="#fbbf24" style="animation-delay:-3.1s;animation-duration:7.4s"/>
+  <circle class="mote" cx="988" cy="256" r="1.8" fill="#60a5fa" style="animation-delay:-5.1s;animation-duration:6.8s"/>
+</svg>
