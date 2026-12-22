@@ -7,7 +7,8 @@
 //   moments-release : rsync 产物到 /data/moments/app -> 重启 -> 健康检查
 //
 // 服务器脚本: /usr/local/sbin/moments-build、/usr/local/sbin/moments-release
-// 依赖凭据: deploy-ssh-key（dev@your-server-ip）
+// 依赖凭据: deploy-ssh-key（部署服务器 SSH 私钥）
+// 使用前请按实际环境修改下方 environment 与凭据 ID。
 // ============================================================
 pipeline {
     agent any

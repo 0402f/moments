@@ -22,8 +22,8 @@ type Props = { initial: PublicSettingsView };
 const SOURCE_LABEL: Record<string, string> = {
   database: "已保存在数据库",
   env: "当前使用环境变量",
-  builtin: "使用内置默认 · 开箱即用",
-  mixed: "部分来自数据库 / 环境变量 / 内置默认",
+  builtin: "使用默认值",
+  mixed: "部分来自数据库 / 环境变量",
   none: "尚未配置",
 };
 

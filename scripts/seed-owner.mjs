@@ -20,9 +20,18 @@ for (const f of [".env.local", ".env"]) {
 
 const prisma = new PrismaClient();
 
-const email = process.env.OWNER_EMAIL || "";
-const password = process.env.OWNER_PASSWORD || "";
+const email = process.env.OWNER_EMAIL;
+const password = process.env.OWNER_PASSWORD;
 const name = process.env.OWNER_NAME || "主人";
+
+if (!email || !password) {
+  console.error("请先在 .env 中配置 OWNER_EMAIL 与 OWNER_PASSWORD（可选 OWNER_NAME）后再运行 npm run db:seed");
+  process.exit(1);
+}
+if (password.length < 6) {
+  console.error("OWNER_PASSWORD 长度至少 6 位");
+  process.exit(1);
+}
 
 const hash = await bcrypt.hash(password, 10);
 

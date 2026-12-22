@@ -34,3 +34,6 @@ next-env.d.ts
 # 旧部署包与本地工作目录
 moments-v*-deploy.zip
 .workbuddy/
+
+# 本地演示素材（仅截图用）
+public/demo/

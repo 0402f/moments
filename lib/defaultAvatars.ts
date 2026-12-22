@@ -1,4 +1,4 @@
-// 默认随机头像 (已上传 OSS)。新用户注册时随机分配一个。
+// 默认随机头像 (随应用静态资源提供 public/avatars)。新用户注册时随机分配一个。
 export const DEFAULT_AVATARS = [
   "/avatars/default-1.svg",
   "/avatars/default-2.svg",

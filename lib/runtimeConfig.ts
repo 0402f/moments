@@ -3,10 +3,10 @@ import prisma from "@/lib/db";
 // 运行时配置: 后台 DB 优先, 空值回退环境变量
 // 保存后会 invalidate 内存缓存, 进程内立即生效 (无需重启)
 
-// ===== 内置默认 (部署后开箱即用) =====
-// 邮箱验证码 (163 SMTP) 与心知天气: 项目自带默认凭据, 部署即用;
-// 可在环境变量或后台「系统配置」中覆盖。
-// OSS (媒体存储) 不提供默认值 — 每个部署需在后台自行配置,
+// ===== 默认值 (留空) =====
+// 邮箱验证码 (SMTP) 与心知天气: 请通过环境变量或后台「系统配置」提供。
+// 未配置 SMTP 时不会真实发信, 发码接口会返回 devCode 方便本地开发调试。
+// OSS (媒体存储) 同样不提供默认值 — 每个部署需在后台自行配置,
 // 未配置时控制台会显示引导横幅。
 const BUILTIN_SMTP: SmtpConfig = {
   host: "",
@@ -74,7 +74,7 @@ function envOss(): OssConfig {
 }
 
 function envSmtp(): SmtpConfig {
-  // 环境变量未填的字段回退内置默认, 部署后无需任何配置即可发验证码
+  // 环境变量未填的字段回退默认值 (默认均为空, 即未配置)
   return {
     host: process.env.SMTP_HOST || BUILTIN_SMTP.host,
     port: process.env.SMTP_PORT || BUILTIN_SMTP.port,
@@ -91,7 +91,7 @@ function envWeather(): WeatherConfig {
   };
 }
 
-/** 环境变量的原始值 (不含内置默认), 用于区分配置来源 */
+/** 环境变量的原始值 (不含默认值), 用于区分配置来源 */
 function rawEnvOss(): Record<string, string> {
   return {
     region: process.env.OSS_REGION || "",

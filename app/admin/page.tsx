@@ -61,7 +61,7 @@ export default async function AdminHome() {
     weekday: "long",
   });
 
-  // OSS 未配置时给管理员显示引导横幅 (邮箱/天气已内置默认, 无需提示)
+  // OSS 未配置时给管理员显示引导横幅 (邮箱/天气未配置时不影响浏览)
   let ossSetupNeeded = false;
   if (isOwner) {
     const cfg = await getRuntimeConfig();
@@ -148,7 +148,7 @@ export default async function AdminHome() {
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
                 检测到 OSS 尚未配置，目前无法上传图片和视频。
-                邮箱验证码与天气服务已内置默认，开箱即用，无需设置。
+                邮箱验证码与天气服务可在「系统配置」中按需填写，未配置时验证码不会真实发送。
               </p>
               <ol className="mt-2.5 space-y-1 text-xs leading-relaxed text-[var(--muted)]">
                 <li>1. 开通阿里云 OSS，创建 Bucket（读写权限选「公共读」）</li>
@@ -266,7 +266,7 @@ export default async function AdminHome() {
       <section className="admin-panel p-4">
         <h2 className="text-sm font-semibold text-[var(--text)]">小贴士</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
-          公开发布请用「发表说说」；管理员可在「账户管理」里为访客开启发布权限。邮箱验证码与天气已内置可用，OSS 请在「系统配置」中设置。
+          公开发布请用「发表说说」；管理员可在「账户管理」里为访客开启发布权限。邮箱验证码、天气与 OSS 等请在「系统配置」中设置。
         </p>
       </section>
     </div>
